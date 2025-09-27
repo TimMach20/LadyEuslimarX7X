@@ -1,0 +1,285 @@
+/* Importación de fuente profesional de Google (Montserrat y Playfair Display) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:wght=700&display=swap');
+
+/* Paleta de Colores y Variables CSS */
+:root {
+    --color-fondo: #1A1A1A;     /* Negro Oscuro Profundo */
+    --color-principal: #9C27B0; /* Morado Vibrante */
+    --color-acento: #4CAF50;    /* Verde Esmeralda */
+    --color-texto: #F0F0F0;     /* Blanco Roto para Legibilidad */
+    --color-sombra: rgba(156, 39, 176, 0.4); /* Sombra Morada para destacar */
+    --color-error: #ff4d4d;     /* Rojo para errores */
+
+    --font-principal: 'Montserrat', sans-serif;
+    --font-secundaria: 'Playfair Display', serif;
+}
+
+/* Estilos Generales */
+body {
+    font-family: var(--font-principal);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    margin: 0;
+    line-height: 1.6;
+    scroll-behavior: smooth; 
+}
+
+h1, h2 {
+    font-family: var(--font-secundaria);
+}
+
+/* Tipografía del Header */
+h1 {
+    font-size: 3rem; 
+    color: var(--color-fondo); 
+    text-shadow: 2px 2px 5px var(--color-sombra); 
+    margin-bottom: 0.5rem;
+}
+
+/* Tipografía de Secciones */
+h2 {
+    color: var(--color-acento);
+    border-bottom: 2px solid var(--color-sombra);
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+/* --- Contenedor Principal (Controlado por JS) --- */
+/* Esta clase mantiene el espacio reservado para evitar el bug del salto al mostrar el contenido. */
+.content-hidden {
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s, opacity 0.5s linear;
+}
+
+.content-visible {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Contenedores y Estructura de Secciones */
+.section-container {
+    max-width: 900px;
+    margin: 100px auto; 
+    padding: 20px;
+}
+
+/* Header/Banner (Ajuste Compacto y Centrado) */
+.header-banner {
+    background: linear-gradient(180deg, var(--color-principal) 0%, var(--color-fondo) 100%); 
+    padding: 50px 20px 40px 20px; 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    text-align: center; /* CORRECCIÓN: Centrado de texto */
+    position: relative; /* Necesario para que las flores no lo tapen al moverse */
+}
+
+.header-banner p {
+    color: var(--color-texto);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.header-divider {
+    width: 60px;
+    height: 4px;
+    background-color: var(--color-acento); 
+    margin: 15px auto 0 auto;
+    border-radius: 2px;
+}
+
+/* Estilos de la Caja de Mensaje/Contenido */
+.content-box {
+    background-color: rgba(30, 30, 30, 0.7);
+    border: 1px solid var(--color-principal);
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 60px;
+    box-shadow: 0 8px 30px var(--color-sombra);
+    transition: transform 0.3s ease;
+}
+
+.content-box:hover {
+    transform: translateY(-5px); 
+}
+
+/* Estilos de Imagen */
+.image-box {
+    text-align: center;
+    margin: 80px 0;
+}
+
+.image-box img {
+    max-width: 100%; /* Permite que la imagen no exceda el ancho de su contenedor padre */
+    height: 300px;   /* Altura fija */
+    width: 300px;    /* Ancho fijo para formar un círculo perfecto */
+    border: 8px solid var(--color-acento);
+    border-radius: 50%; /* Esto las hará circulares */
+    object-fit: cover; /* ¡CLAVE! Cubre el área del contenedor, recortando si es necesario */
+    display: block;  /* Asegura que los márgenes auto funcionen correctamente si se aplicaran */
+    margin: 0 auto;  /* Centra la imagen horizontalmente dentro de .image-box */
+    box-shadow: 0 0 40px var(--color-acento);
+}
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 5px double var(--color-principal);
+}
+
+
+/* --- Animación de Revelado (Scroll Reveal) --- */
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+    transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* =================================================== */
+/* --- ESTILOS PARA LA PANTALLA DE LOGIN --- */
+/* =================================================== */
+
+#login-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-fondo); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.5s ease-out; 
+}
+
+.login-box {
+    max-width: 400px;
+    padding: 40px;
+    background-color: rgba(30, 30, 30, 0.95);
+    border-radius: 15px;
+    border: 3px solid var(--color-principal); 
+    box-shadow: 0 0 50px var(--color-sombra);
+    text-align: center;
+    z-index: 1001; /* Asegura que la caja de login esté sobre las flores */
+    position: relative; /* Necesario para z-index */
+}
+
+.login-box h2 {
+    color: var(--color-principal);
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.login-box p {
+    color: var(--color-texto);
+    margin-bottom: 30px;
+}
+
+#login-form input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    background-color: var(--color-fondo);
+    border: 1px solid var(--color-acento);
+    border-radius: 8px;
+    color: var(--color-texto);
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+#login-form button {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--color-principal);
+    color: var(--color-fondo);
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#login-form button:hover {
+    background-color: var(--color-acento);
+}
+
+.error-text {
+    color: var(--color-error);
+    margin-top: 15px;
+    font-weight: bold;
+    opacity: 0; 
+    transition: opacity 0.5s;
+}
+
+/* =================================================== */
+/* --- ESTILOS PARA LA LLUVIA DE FLORES (ANIMACIÓN) --- */
+/* =================================================== */
+
+.flower-rain-container {
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; 
+    pointer-events: none; 
+    z-index: 5; 
+}
+
+.flower {
+    position: absolute;
+    color: #fff; 
+    opacity: 0.8;
+    
+    /* Aplicar las dos animaciones: Caída y Oscilación */
+    animation: fall linear infinite, 
+                sway ease-in-out infinite alternate;
+}
+
+/* 1. Animación de CAÍDA (Gravedad) */
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh); 
+    }
+    100% {
+        transform: translateY(1000vh); 
+    }
+}
+
+/* --- ANIMACIONES ADICIONALES (Tomadas del HTML de cumpleaños) --- */
+
+/* Animación de vibración para el error de login */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-10px); }
+    80% { transform: translateX(10px); }
+    100% { transform: translateX(0); }
+}
+
+/* Animación de caída de la flor (Usamos 'fall' de antes pero más simple) */
+.flower {
+    /* ... otros estilos de .flower ... */
+    
+    /* Nueva animación de caída: solo necesitamos la caída vertical */
+    animation: fall linear infinite; 
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh); /* Empieza fuera de la pantalla */
+    }
+    100% {
+        transform: translateY(100vh); /* Cae hasta el fondo de la pantalla */
+    }
+}
